@@ -40,6 +40,10 @@ const double _kListViewBottomMargin = 15;
 const double _kTitleFontSize = 20;
 const double _kContentFontSize = 15;
 const Color _accentColor = MyTheme.accent;
+// XAN1Desk: 深色主题下未选中菜单项的清晰浅色
+const Color _kMenuIdleColor = Color(0xFFC2D2F0);
+// XAN1Desk: 卡片标题/正文在深色主题下的清晰浅色
+const Color _kContentColor = Color(0xFFE6EEFF);
 const String _kSettingPageControllerTag = 'settingPageController';
 const String _kSettingPageTabKeyTag = 'settingPageTabKey';
 
@@ -377,13 +381,13 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
             ),
             Icon(
               selected ? tab.selected : tab.unselected,
-              color: selected ? _accentColor : null,
+              color: selected ? _accentColor : _kMenuIdleColor,
               size: 20,
             ).marginOnly(left: 13, right: 10),
             Text(
               translate(tab.label),
               style: TextStyle(
-                  color: selected ? _accentColor : null,
+                  color: selected ? _accentColor : _kMenuIdleColor,
                   fontWeight: FontWeight.w400,
                   fontSize: _kContentFontSize),
             ),
@@ -2737,6 +2741,7 @@ Widget _Card(
                       textAlign: TextAlign.start,
                       style: const TextStyle(
                         fontSize: _kTitleFontSize,
+                        color: _kContentColor,
                       ),
                     )),
                     ...?title_suffix

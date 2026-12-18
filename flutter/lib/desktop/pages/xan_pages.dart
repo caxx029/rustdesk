@@ -38,6 +38,17 @@ const bool kXanController = _kXanDefineSet &&
         'controller';
 const bool kXanControlled = _kXanDefineSet && !kXanController;
 
+/// XAN1Desk: 让主窗口尺寸精确贴合卡片，去掉卡片外多余留白。
+/// 仅设定初始尺寸并居中，不锁死 min/max —— 被控端点开设置页时仍需放大窗口。
+final Set<String> _xanFittedWindows = <String>{};
+
+void _fitXanWindow(String modeLabel) {
+  final Size size = modeLabel == '控制端'
+      ? const Size(486, 348)
+      : const Size(486, 448);
+  windowManager.setSize(size).then((_) => windowManager.center()).catchError((_) {});
+}
+
 class XanScaffold extends StatelessWidget {
   final String modeLabel;
   final bool showSettings;
@@ -52,6 +63,10 @@ class XanScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 窗口贴合卡片（仅桌面 exe 端；Web 预览工程不含 windowManager 调用）。
+    if (_xanFittedWindows.add(modeLabel)) {
+      _fitXanWindow(modeLabel);
+    }
     return Scaffold(
       backgroundColor: XanTheme.bg,
       body: Center(
@@ -107,12 +122,35 @@ class XanScaffold extends StatelessWidget {
                       fontFamily: XanTheme.fontMono,
                     ),
                   ),
-                  TextSpan(
-                    text: 'V4.3 $modeLabel',
-                    style: const TextStyle(
-                      color: XanTheme.txt,
+                  const TextSpan(
+                    text: 'V4.3 ',
+                    style: TextStyle(
+                      color: XanTheme.txtDim,
                       fontSize: 13,
                       fontFamily: XanTheme.fontMono,
+                    ),
+                  ),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: Container(
+                      margin: const EdgeInsets.only(left: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: XanTheme.magenta.withOpacity(0.16),
+                        borderRadius: BorderRadius.circular(2),
+                        border:
+                            Border.all(color: XanTheme.magenta, width: 1),
+                      ),
+                      child: Text(
+                        modeLabel,
+                        style: const TextStyle(
+                          color: XanTheme.magenta,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: XanTheme.fontMono,
+                        ),
+                      ),
                     ),
                   ),
                 ],

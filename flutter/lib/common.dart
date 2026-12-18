@@ -498,21 +498,29 @@ class MyTheme {
             ),
           )
         : null,
+    // XAN1Desk: 深色主题必须为每级文字显式指定浅色，否则 Material2 下缺省
+    // 文字色会回落到黑色系，在深底上几乎不可见（设置页菜单/卡片标题发黑的根因）。
     textTheme: const TextTheme(
-      titleLarge: TextStyle(fontSize: 19),
-      titleSmall: TextStyle(fontSize: 14),
-      bodySmall: TextStyle(fontSize: 12, height: 1.25),
-      bodyMedium: TextStyle(fontSize: 14, height: 1.25),
+      titleLarge: TextStyle(fontSize: 19, color: Color(0xFFE6EEFF)),
+      titleMedium: TextStyle(fontSize: 16, color: Color(0xFFDCE7FF)),
+      titleSmall: TextStyle(fontSize: 14, color: Color(0xFFDCE7FF)),
+      bodyLarge: TextStyle(fontSize: 16, color: Color(0xFFE6EEFF)),
+      bodySmall: TextStyle(fontSize: 12, color: Color(0xFFB8C8EA), height: 1.25),
+      bodyMedium: TextStyle(fontSize: 14, color: Color(0xFFDCE7FF), height: 1.25),
       labelLarge: TextStyle(
         fontSize: 16.0,
         fontWeight: FontWeight.bold,
         color: accent80,
       ),
+      labelMedium: TextStyle(fontSize: 14, color: Color(0xFFDCE7FF)),
+      labelSmall: TextStyle(fontSize: 12, color: Color(0xFFB8C8EA)),
     ),
     cardColor: Color(0xFF121B30),
+    hintColor: Color(0xFF93A6CC),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
-      labelColor: Colors.white70,
+      labelColor: Color(0xFFE6EEFF),
+      unselectedLabelColor: Color(0xFFB8C8EA),
     ),
     tooltipTheme: tooltipTheme(),
     splashColor: (isDesktop || isWebDesktop) ? Colors.transparent : null,
@@ -563,6 +571,11 @@ class MyTheme {
       primary: Color(0xFF00E5FF),
       secondary: Color(0xFFFF2D95),
       background: Color(0xFF0E1526),
+      surface: Color(0xFF121B30),
+      onSurface: Color(0xFFDCE7FF),
+      onBackground: Color(0xFFDCE7FF),
+      onPrimary: Color(0xFF04121F),
+      onSecondary: Color(0xFFFFFFFF),
     ),
     popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(
