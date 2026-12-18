@@ -146,6 +146,10 @@ jobs:
           fi
         shell: bash
 
+      - name: Install portable packer deps
+        shell: bash
+        run: python3 -m pip install brotli
+
       - name: Build both XAN1Desk editions
         shell: bash
         run: python3 xan_dual_build.py
