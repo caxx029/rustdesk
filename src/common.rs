@@ -128,8 +128,25 @@ pub fn init_sodium() {
     }
 }
 
+/// 内置自建服务器配置（编译进客户端，开箱即连，用户仍可在设置中覆盖）。
+/// 服务器：42.193.38.244，Key：见下方 BUILTIN_KEY。
+pub const BUILTIN_RENDEZVOUS_SERVER: &str = "42.193.38.244";
+pub const BUILTIN_KEY: &str = "WikoB6XTcgWIL7TYq65dM6GSQtIT4trxbNMPw20+CYo=";
+
+fn apply_builtin_server() {
+    // 优先级最高，get_rendezvous_server() 会优先读取该变量；为空则不覆盖用户配置。
+    if Config::get_option("custom-rendezvous-server").is_empty() {
+        *config::EXE_RENDEZVOUS_SERVER.write().unwrap() =
+            BUILTIN_RENDEZVOUS_SERVER.to_owned();
+    }
+    if Config::get_option("key").is_empty() {
+        Config::set_option("key".to_owned(), BUILTIN_KEY.to_owned());
+    }
+}
+
 pub fn global_init() -> bool {
     init_sodium();
+    apply_builtin_server();
     #[cfg(all(target_os = "linux", feature = "drm"))]
     crate::platform::linux::dispatch_wayland_display_probe();
     #[cfg(target_os = "linux")]
@@ -2181,7 +2198,8 @@ pub async fn get_key(sync: bool) -> String {
         options.remove("key").unwrap_or_default()
     };
     if key.is_empty() {
-        key = config::RS_PUB_KEY.to_owned();
+        // 内置自建服务器 Key（用户可在设置中显式指定以覆盖）
+        key = BUILTIN_KEY.to_owned();
     }
     key
 }
