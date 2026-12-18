@@ -1,0 +1,36 @@
+# 一键构建内置自建服务器配置的 RustDesk 客户端
+#
+# 编译出的客户端已内置以下服务器配置（见 src/common.rs）：
+#   ID/中继服务器：42.193.38.244
+#   Key：WikoB6XTcgWIL7TYq65dM6GSQtIT4trxbNMPw20+CYo=
+# 用户打开即可连接自建服务器，无需手动填写。
+#
+# 使用方法：
+#   1. 打开 Actions 选项卡 → 左侧选择 “Build Custom RustDesk (自建服务器)” → Run workflow
+#   2. 填写 release 标签名（默认 custom-1.5.5），点击运行
+#   3. 构建完成后，在对应 Release 页面或本 workflow 的 Artifacts 下载安装包
+#
+# 说明：fork 未配置代码签名密钥时会自动跳过 Windows 签名，产出未签名包（可正常运行）。
+name: Build Custom RustDesk (自建服务器)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release 标签名（用于存放构建产物）'
+        type: string
+        default: 'custom-1.5.5'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # 复用官方 Flutter 构建流；publish-update-metadata=false 避免 fork 上签名元数据步骤
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.release_tag }}
+      publish-update-metadata: false
