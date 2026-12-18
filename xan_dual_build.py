@@ -19,6 +19,14 @@ import sys
 import urllib.request
 import zipfile
 
+# Windows runner 默认 stdout 编码 cp1252，print 中文会抛 UnicodeEncodeError。
+# 强制脚本自身输出为 UTF-8，避免构建刚开始就因中文日志崩溃。
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+except Exception:
+    pass
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.join(ROOT, "rustdesk")
 SIGN_OUT = os.path.join(ROOT, "SignOutput")

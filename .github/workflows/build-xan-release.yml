@@ -24,6 +24,7 @@ permissions:
   contents: write
 
 env:
+  PYTHONIOENCODING: "utf-8"
   VERSION: "1.5.5"
   FLUTTER_VERSION: "3.24.5"
   SCITER_RUST_VERSION: "1.75"
