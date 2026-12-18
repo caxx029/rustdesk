@@ -7,7 +7,6 @@ import 'package:window_manager/window_manager.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/server_model.dart';
-import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
 
 /// XAN1Desk cyberpunk skin.
 /// Self-contained pages switched by the BUILD_MODE dart-define. This file only
@@ -39,7 +38,7 @@ const bool kXanController = _kXanDefineSet &&
 const bool kXanControlled = _kXanDefineSet && !kXanController;
 
 /// XAN1Desk: 让主窗口尺寸精确贴合卡片，去掉卡片外多余留白。
-/// 仅设定初始尺寸并居中，不锁死 min/max —— 被控端点开设置页时仍需放大窗口。
+/// 仅设定初始尺寸并居中，不锁死 min/max。
 final Set<String> _xanFittedWindows = <String>{};
 
 void _fitXanWindow(String modeLabel) {
@@ -51,14 +50,12 @@ void _fitXanWindow(String modeLabel) {
 
 class XanScaffold extends StatelessWidget {
   final String modeLabel;
-  final bool showSettings;
   final Widget child;
 
   const XanScaffold({
     Key? key,
     required this.modeLabel,
     required this.child,
-    this.showSettings = true,
   }) : super(key: key);
 
   @override
@@ -157,16 +154,6 @@ class XanScaffold extends StatelessWidget {
               ),
             ),
           ),
-          if (showSettings)
-            IconButton(
-              tooltip: translate('Settings'),
-              icon: const Icon(Icons.settings_outlined,
-                  size: 17, color: XanTheme.txtDim),
-              onPressed: () => DesktopTabPage.onAddSetting(),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-            ),
-          const SizedBox(width: 14),
           const Icon(Icons.help_outline, size: 17, color: XanTheme.txtDim),
           const SizedBox(width: 14),
           const Icon(Icons.remove, size: 17, color: XanTheme.txtDim),
@@ -343,7 +330,6 @@ class XanControlledPage extends StatelessWidget {
     final model = gFFI.serverModel;
     return XanScaffold(
       modeLabel: '被控端',
-      showSettings: true,
       child: ChangeNotifierProvider<ServerModel>.value(
         value: model,
         child: Consumer<ServerModel>(
@@ -394,7 +380,6 @@ class _XanControllerPageState extends State<XanControllerPage> {
   Widget build(BuildContext context) {
     return XanScaffold(
       modeLabel: '控制端',
-      showSettings: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
