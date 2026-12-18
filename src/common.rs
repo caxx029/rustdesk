@@ -132,8 +132,12 @@ pub fn init_sodium() {
 /// 服务器：42.193.38.244，Key：见下方 BUILTIN_KEY。
 pub const BUILTIN_RENDEZVOUS_SERVER: &str = "42.193.38.244";
 pub const BUILTIN_KEY: &str = "WikoB6XTcgWIL7TYq65dM6GSQtIT4trxbNMPw20+CYo=";
+/// XAN1Desk 品牌名：用于窗口标题、托盘、配置目录与关于页。
+pub const BUILTIN_APP_NAME: &str = "XAN1Desk";
 
 fn apply_builtin_server() {
+    // 品牌替换：窗口标题(mainGetAppNameSync)/托盘/配置目录统一为 XAN1Desk。
+    *config::APP_NAME.write().unwrap() = BUILTIN_APP_NAME.to_owned();
     // 优先级最高，get_rendezvous_server() 会优先读取该变量；为空则不覆盖用户配置。
     if Config::get_option("custom-rendezvous-server").is_empty() {
         *config::EXE_RENDEZVOUS_SERVER.write().unwrap() =

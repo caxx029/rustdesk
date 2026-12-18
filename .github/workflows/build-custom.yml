@@ -1,17 +1,18 @@
-# 一键构建内置自建服务器配置的 RustDesk 客户端
+# XAN1Desk 一键构建（内置自建服务器 + 赛博朋克 UI + 双版本）
 #
-# 编译出的客户端已内置以下服务器配置（见 src/common.rs）：
+# 编译期配置（见 src/common.rs / xan_pages.dart）：
 #   ID/中继服务器：42.193.38.244
-#   Key：WikoB6XTcgWIL7TYq65dM6GSQtIT4trxbNMPw20+CYo=
-# 用户打开即可连接自建服务器，无需手动填写。
+#   Key：已内置并在设置中掩码隐藏
+#   版本：被控端(controlled) / 控制端(controller)，赛博朋克青+品红主题，霓虹X图标
 #
 # 使用方法：
-#   1. 打开 Actions 选项卡 → 左侧选择 “Build Custom RustDesk (自建服务器)” → Run workflow
-#   2. 填写 release 标签名（默认 custom-1.5.5），点击运行
-#   3. 构建完成后，在对应 Release 页面或本 workflow 的 Artifacts 下载安装包
+#   Actions → “Build XAN1Desk (自建服务器)” → Run workflow
+#   选择 xan-mode：controlled = 被控端，controller = 控制端
+#   填写 release 标签，构建完成后在对应 Release / Artifacts 下载。
+#   两个版本各触发一次即可得到 XAN1Desk-被控端.exe 与 XAN1Desk-控制端.exe。
 #
-# 说明：fork 未配置代码签名密钥时会自动跳过 Windows 签名，产出未签名包（可正常运行）。
-name: Build Custom RustDesk (自建服务器)
+# 说明：fork 无签名密钥时自动跳过 Windows 签名，产出可运行的未签名包。
+name: Build XAN1Desk (自建服务器)
 
 on:
   workflow_dispatch:
@@ -19,8 +20,16 @@ on:
       release_tag:
         description: 'Release 标签名（用于存放构建产物）'
         type: string
-        default: 'custom-1.5.5'
+        default: 'xan1desk-1.0'
         required: true
+      xan_mode:
+        description: '版本：controlled=被控端 / controller=控制端'
+        type: choice
+        required: true
+        default: 'controlled'
+        options:
+          - controlled
+          - controller
 
 permissions:
   contents: write
@@ -34,3 +43,4 @@ jobs:
       upload-artifact: true
       upload-tag: ${{ inputs.release_tag }}
       publish-update-metadata: false
+      xan-mode: ${{ inputs.xan_mode }}
